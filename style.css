@@ -11,7 +11,9 @@ body {
   min-height: 100vh;
 }
 
-/* TELA DE LOGIN */
+/* ==========================================
+   1. TELA DE LOGIN
+   ========================================== */
 .login-container {
   display: flex;
   justify-content: center;
@@ -129,7 +131,9 @@ body {
   border-radius: 4px;
 }
 
-/* LAYOUT DO APP PRINCIPAL */
+/* ==========================================
+   2. LAYOUT PRINCIPAL DO APP
+   ========================================== */
 .app-container {
   display: flex;
   flex-direction: column;
@@ -139,47 +143,13 @@ body {
   padding-bottom: 75px;
 }
 
-/* TOPO COM PERFIL DO USUÁRIO */
 .user-header {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px 12px 16px;
+  padding: 24px 0 12px 0;
   text-align: center;
-}
-
-.btn-logout-top {
-  position: absolute;
-  top: 20px;
-  right: 16px;
-  background-color: #1e293b;
-  border: 1px solid #334155;
-  color: #ef4444;
-  border-radius: 12px;
-  padding: 6px 10px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-logout-top:hover {
-  background-color: #7f1d1d;
-  color: #ffffff;
-  border-color: #ef4444;
-}
-
-.btn-logout-top .icon {
-  font-size: 0.9rem;
-}
-
-.btn-logout-top .label {
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
 }
 
 .avatar-container {
@@ -216,7 +186,6 @@ body {
   text-transform: uppercase;
 }
 
-/* CONTEÚDO PRINCIPAL */
 .main-content {
   flex: 1;
   padding: 16px;
@@ -265,7 +234,9 @@ body {
   color: #38bdf8;
 }
 
-/* CARDS DE PÓDIO (ARTILHARIA E BOLA MURCHA) */
+/* ==========================================
+   3. PÓDIO (ARTILHARIA E BOLA MURCHA)
+   ========================================== */
 .card-podio-container {
   background-color: #0d131f;
   border-radius: 16px;
@@ -374,6 +345,7 @@ body {
 .valor-destaque { color: #facc15; }
 .valor-secundario { color: #2563eb; }
 
+/* Estilos de cor para o Bola Murcha */
 .title-red { color: #f87171; }
 .btn-red { color: #ef4444; }
 
@@ -395,7 +367,9 @@ body {
 .valor-red-destaque { color: #ef4444; }
 .valor-red { color: #f87171; }
 
-/* ESTILOS DA ABA PRESENÇA */
+/* ==========================================
+   4. FILTROS E TABELAS (PRESENÇA / HISTÓRICO)
+   ========================================== */
 .filtro-data-container {
   display: flex;
   justify-content: space-between;
@@ -484,19 +458,29 @@ body {
 
 .text-center { text-align: center; }
 
+/* Badges e Botões na Tabela */
 .badge-status {
   display: inline-block;
-  width: 22px;
-  height: 22px;
-  line-height: 22px;
-  border-radius: 50%;
+  padding: 2px 8px;
+  border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 800;
 }
 
-.status-p { background-color: rgba(34, 197, 94, 0.2); color: #22c55e; }
-.status-f { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; }
-.badge-status.off { background-color: transparent; color: #4b5563; }
+.status-p { 
+  background-color: rgba(34, 197, 94, 0.2); 
+  color: #22c55e; 
+}
+
+.status-f { 
+  background-color: rgba(239, 68, 68, 0.2); 
+  color: #ef4444; 
+}
+
+.badge-status.off { 
+  background-color: transparent; 
+  color: #4b5563; 
+}
 
 .btn-toggle {
   border: 1px solid #334155;
@@ -522,98 +506,15 @@ body {
   border-color: #ef4444;
 }
 
-/* ESTILOS DA ABA ESTATÍSTICA (NOVO) */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.stat-card {
-  text-align: center;
-  padding: 16px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.stat-number {
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: #38bdf8;
-  line-height: 1.1;
-}
-
-.stat-label {
-  font-size: 0.65rem;
-  font-weight: 800;
-  color: #94a3b8;
-  margin-top: 6px;
-  letter-spacing: 0.5px;
-}
-
-/* BARRA DE NAVEGAÇÃO INFERIOR FIXA (AJUSTADA PARA 6 ITENS) */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 65px;
-  background-color: #0b0f19;
-  border-top: 1px solid #1f2937;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  z-index: 1000;
-  padding: 0 2px;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.nav-item {
-  background: none;
-  border: none;
-  color: #64748b;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  cursor: pointer;
-  flex: 1;
-  padding: 4px 0;
-  transition: color 0.2s ease;
-}
-
-.nav-item .icon {
-  font-size: 1rem;
-}
-
-.nav-item .label {
-  font-size: 0.5rem;
-  font-weight: 700;
-  letter-spacing: 0px;
-}
-
-.nav-item.active {
-  color: #2563eb;
-}
-
-/* REGRAS DE VISIBILIDADE DE ADMIN */
-body:not(.is-admin) .admin-only {
-  display: none !important;
-}
-
-/* SELECT CUSTOMIZADO DO FILTRO */
+/* Select customizado */
 .select-filtro-custom {
   width: 100%;
-  padding: 12px 16px;
+  padding: 10px 14px;
   background-color: #1e293b;
   color: #f8fafc;
   border: 1px solid #334155;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 600;
   outline: none;
   cursor: pointer;
@@ -635,67 +536,152 @@ body:not(.is-admin) .admin-only {
   color: #f8fafc;
   padding: 10px;
 }
+
+/* ==========================================
+   5. CARD DE STATUS DA MENSALIDADE DO JOGADOR
+   ========================================== */
 .card-status-mensalidade {
+  background-color: #0b131e;
+  border: 1px solid #16a34a;
+  border-radius: 16px;
+  padding: 14px 18px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background-color: #09131e;
-  border: 1px solid #10b981;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  justify-content: space-between;
+  margin-bottom: 16px;
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.2);
+  transition: all 0.3s ease;
 }
 
 .status-box {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
 }
 
-.icone-status {
-  width: 40px;
-  height: 40px;
-  background: #10b981;
-  color: #000;
+.icon-status {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
 }
 
-.icone-pendente {
-  background: #ef4444;
-  color: #fff;
+.icon-pago {
+  background-color: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
 }
 
-.info-status {
+.icon-pendente {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+}
+
+.icon-cal {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.status-info {
   display: flex;
   flex-direction: column;
 }
 
-.label-status, .label-vencimento {
-  font-size: 11px;
+.status-label {
+  font-size: 0.65rem;
   color: #94a3b8;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.5px;
 }
 
-.valor-status {
-  font-size: 18px;
-  font-weight: 800;
+.status-valor {
+  font-size: 0.95rem;
+  font-weight: 900;
   line-height: 1.2;
 }
 
-.status-verde { color: #10b981; }
+.status-verde { color: #22c55e; }
 .status-vermelho { color: #ef4444; }
+.status-azul { color: #38bdf8; }
 
-.vencimento-box {
-  border-left: 1px solid #1e293b;
-  padding-left: 16px;
+.status-desc {
+  font-size: 0.65rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.divisor-vertical {
+  width: 1px;
+  height: 38px;
+  background-color: #1f2937;
+  margin: 0 12px;
+}
+
+/* ==========================================
+   6. NAVEGAÇÃO INFERIOR E REGRAS DE PERFIL
+   ========================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 65px;
+  background-color: #0b0f19;
+  border-top: 1px solid #1f2937;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+  padding: 0 4px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: #64748b;
   display: flex;
   flex-direction: column;
-  text-align: right;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  flex: 1;
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.nav-item .icon {
+  font-size: 1.1rem;
+}
+
+.nav-item .label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.nav-item.active {
+  color: #2563eb;
+}
+
+/* Regras de permissão para Administrador vs Jogador Comum */
+body:not(.is-admin) .user-only {
+  display: flex !important;
+}
+
+body.is-admin .user-only {
+  display: none !important;
+}
+
+body:not(.is-admin) .admin-only {
+  display: none !important;
 }

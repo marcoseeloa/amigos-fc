@@ -49,12 +49,6 @@
         <span class="greeting-subtitle">BEM-VINDO,</span>
         <h2 id="nome-usuario-header">MARCOS</h2>
       </div>
-
-      <!-- BOTÃO DE SAIR NO CANTO SUPERIOR DIREITO -->
-      <button class="btn-logout-top" onclick="fazerLogout()" title="Sair do Aplicativo">
-        <span class="icon">🚪</span>
-        <span class="label">SAIR</span>
-      </button>
     </div>
 
     <!-- CONTEÚDO PRINCIPAL -->
@@ -64,40 +58,32 @@
       </div>
 
       <!-- SEÇÃO: INÍCIO -->
-<!-- ABA INÍCIO -->
-<section id="inicio" class="tab-content">
-
-  <!-- CARD DE MENSALIDADE DO JOGADOR -->
-  <div id="card-mensalidade-jogador" class="card-status-mensalidade" style="display: none;">
-    <div class="status-box" id="box-status-pago">
-      <div class="icone-status">✓</div>
-      <div class="info-status">
-        <span class="label-status">MENSALIDADE</span>
-        <strong class="valor-status status-verde">PAGO</strong>
-        <small style="color: #94a3b8;">Situação em dia</small>
-      </div>
-    </div>
-
-    <div class="status-box" id="box-status-pendente" style="display: none;">
-      <div class="icone-status icone-pendente">!</div>
-      <div class="info-status">
-        <span class="label-status">MENSALIDADE</span>
-        <strong class="valor-status status-vermelho">PENDENTE</strong>
-        <small style="color: #94a3b8;">Aguardando pagamento</small>
-      </div>
-    </div>
-
-    <div class="vencimento-box">
-      <span class="label-vencimento">MÊS ATUAL</span>
-      <strong id="mes-referencia-jogador" style="color: #e2e8f0; font-size: 14px;">Agosto / 2026</strong>
-    </div>
-  </div>
-
-  <!-- Restante do conteúdo da aba Início -->
-
-</section>
-
       <section id="escalacao" class="secao-conteudo">
+
+        <!-- CARD DE STATUS DE MENSALIDADE PARA JOGADOR COMUM -->
+        <div id="card-status-mensalidade" class="card-status-mensalidade user-only">
+          <div class="status-box">
+            <div class="icon-status icon-pago" id="icon-status-pago">✓</div>
+            <div class="status-info">
+              <span class="status-label">MENSALIDADE</span>
+              <span class="status-valor status-verde" id="usuario-status-texto">PAGO</span>
+              <small class="status-desc" id="usuario-status-desc">Situação em dia</small>
+            </div>
+          </div>
+
+          <div class="divisor-vertical"></div>
+
+          <div class="status-box">
+            <div class="icon-status icon-cal">📅</div>
+            <div class="status-info">
+              <span class="status-label">MÊS REFERENTE</span>
+              <span class="status-valor status-azul" id="usuario-mes-referente">MAIO/2026</span>
+              <small class="status-desc" id="usuario-mes-desc">Mensalidade quitada</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRÓXIMA RODADA -->
         <div class="card card-pelada">
           <h3>📅 Próxima Rodada</h3>
           <div class="pelada-info">
@@ -203,134 +189,8 @@
                 </tr>
               </thead>
               <tbody id="lista-jogadores-presenca">
-                <tr data-jogador="DANDÃO">
-                  <td class="nome-atleta">DANDÃO</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="FLAVINHO">
-                  <td class="nome-atleta">FLAVINHO</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="EVERTON">
-                  <td class="nome-atleta">EVERTON</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
                 <tr data-jogador="MARCOS">
                   <td class="nome-atleta">MARCOS</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="MARRECO">
-                  <td class="nome-atleta">MARRECO</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="DECO">
-                  <td class="nome-atleta">DECO</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="DANIEL">
-                  <td class="nome-atleta">DANIEL</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="TIO DINHO">
-                  <td class="nome-atleta">TIO DINHO</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="ERIC">
-                  <td class="nome-atleta">ERIC</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="GUSTAVO VALESCA">
-                  <td class="nome-atleta">GUSTAVO VALESCA</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="JOSUE">
-                  <td class="nome-atleta">JOSUE</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="IGOR">
-                  <td class="nome-atleta">IGOR</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="MARCOS MÃO DE ALFACE">
-                  <td class="nome-atleta">MARCOS MÃO DE ALFACE</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="MARINALDO">
-                  <td class="nome-atleta">MARINALDO</td>
-                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
-                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
-                  <td class="text-center admin-only">
-                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
-                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
-                  </td>
-                </tr>
-                <tr data-jogador="ROZA">
-                  <td class="nome-atleta">ROZA</td>
                   <td class="text-center"><span class="badge-status status-p off">-</span></td>
                   <td class="text-center"><span class="badge-status status-f off">-</span></td>
                   <td class="text-center admin-only">
@@ -347,8 +207,8 @@
                     <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
                   </td>
                 </tr>
-                <tr data-jogador="FABRICIO">
-                  <td class="nome-atleta">FABRICIO</td>
+                <tr data-jogador="LUCAS">
+                  <td class="nome-atleta">LUCAS</td>
                   <td class="text-center"><span class="badge-status status-p off">-</span></td>
                   <td class="text-center"><span class="badge-status status-f off">-</span></td>
                   <td class="text-center admin-only">
@@ -356,8 +216,26 @@
                     <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
                   </td>
                 </tr>
-                <tr data-jogador="CESAR">
-                  <td class="nome-atleta">CESAR</td>
+                <tr data-jogador="DECO">
+                  <td class="nome-atleta">DECO</td>
+                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
+                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
+                  <td class="text-center admin-only">
+                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
+                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
+                  </td>
+                </tr>
+                <tr data-jogador="FLAVINHO">
+                  <td class="nome-atleta">FLAVINHO</td>
+                  <td class="text-center"><span class="badge-status status-p off">-</span></td>
+                  <td class="text-center"><span class="badge-status status-f off">-</span></td>
+                  <td class="text-center admin-only">
+                    <button class="btn-toggle p-btn" onclick="marcarPresenca(this, 'P')">P</button>
+                    <button class="btn-toggle f-btn" onclick="marcarPresenca(this, 'F')">F</button>
+                  </td>
+                </tr>
+                <tr data-jogador="MARRECO">
+                  <td class="nome-atleta">MARRECO</td>
                   <td class="text-center"><span class="badge-status status-p off">-</span></td>
                   <td class="text-center"><span class="badge-status status-f off">-</span></td>
                   <td class="text-center admin-only">
@@ -373,10 +251,42 @@
 
       <!-- SEÇÃO: MENSALIDADE -->
       <section id="mensalidade" class="secao-conteudo" style="display: none;">
+        
+        <!-- CARD DA TABELA (ADMIN OU VISÃO GERAL) -->
         <div class="card">
-          <h3>💰 Mensalidades</h3>
-          <p>Controle financeiro do grupo.</p>
+          <div class="header-tabela-presenca">
+            <h3>CONTROLE DE MENSALIDADES</h3>
+            <span class="contador-presenca" id="contador-pagos">0 / 6 Pagos</span>
+          </div>
+
+          <!-- FILTRO DE MÊS + BOTÃO SALVAR (ADMIN) -->
+          <div class="filtro-data-container" style="margin-bottom: 16px;">
+            <div class="input-data-group">
+              <label for="filtro-mes-mensalidade">MÊS REFERENTE:</label>
+              <select id="filtro-mes-mensalidade" class="select-filtro-custom" onchange="carregarMensalidadesAdmin()">
+                <!-- Opções geradas dinamicamente -->
+              </select>
+            </div>
+            <button class="btn-salvar-presenca admin-only" onclick="salvarMensalidadesAdmin()">Salvar Mensalidades</button>
+          </div>
+
+          <!-- LISTA DE JOGADORES -->
+          <div class="tabela-scroll">
+            <table class="tabela-presenca">
+              <thead>
+                <tr>
+                  <th class="col-jogador">ATLETA</th>
+                  <th class="col-status text-center">STATUS MÊS</th>
+                  <th class="col-acoes text-center admin-only">AÇÃO</th>
+                </tr>
+              </thead>
+              <tbody id="lista-mensalidade-admin">
+                <!-- Linhas geradas pelo JS -->
+              </tbody>
+            </table>
+          </div>
         </div>
+
       </section>
 
       <!-- SEÇÃO: TIMES -->
@@ -390,7 +300,7 @@
       <!-- SEÇÃO: HISTÓRICO -->
       <section id="estatisticas" class="secao-conteudo" style="display: none;">
         <div class="card">
-          <h3>📋 Histórico do Grupo</h3>
+          <h3>📊 Histórico & Estatísticas</h3>
           <p>Acompanhe o registro geral do grupo.</p>
         </div>
 
@@ -431,43 +341,16 @@
                 </tr>
               </thead>
               <tbody id="historico-presencas-body">
-                <!-- Preenchido dinamicamente via JS -->
+                <!-- Preenchido via JavaScript -->
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- NOVA SEÇÃO: ESTATÍSTICA -->
-      <section id="desempenho" class="secao-conteudo" style="display: none;">
-        <div class="card">
-          <h3>📊 Estatísticas Avançadas</h3>
-          <p>Métricas de desempenho e resumo técnico do grupo.</p>
-        </div>
-
-        <div class="stats-grid">
-          <div class="card stat-card">
-            <span class="stat-number">24</span>
-            <span class="stat-label">JOGOS REALIZADOS</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-number">142</span>
-            <span class="stat-label">GOLS MARCADOS</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-number">5.9</span>
-            <span class="stat-label">MÉDIA GOLS/JOGO</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-number">18</span>
-            <span class="stat-label">ATLETAS ATIVOS</span>
-          </div>
-        </div>
-      </section>
-
     </main>
 
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA (6 ITENS) -->
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA -->
     <nav class="bottom-nav">
       <button class="nav-item active" onclick="mostrarSecao('escalacao', this)">
         <span class="icon">🏠</span>
@@ -486,17 +369,17 @@
         <span class="label">TIMES</span>
       </button>
       <button class="nav-item" onclick="mostrarSecao('estatisticas', this)">
-        <span class="icon">📋</span>
+        <span class="icon">📊</span>
         <span class="label">HISTÓRICO</span>
       </button>
-      <button class="nav-item" onclick="mostrarSecao('desempenho', this)">
-        <span class="icon">📊</span>
-        <span class="label">ESTATÍSTICA</span>
+      <button class="nav-item" onclick="fazerLogout()">
+        <span class="icon">👤</span>
+        <span class="label">SAIR</span>
       </button>
     </nav>
 
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3.0"></script>
 </body>
 </html>

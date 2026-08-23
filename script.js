@@ -1,4 +1,10 @@
-/* --- AUTENTICAÇÃO E NAVEGAÇÃO --- */
+// LISTA GLOBAL DOS ATLETAS DA LIGA
+const ATLETAS_LIGA = ["MARCOS", "THIAGO", "LUCAS", "DECO", "FLAVINHO", "MARRECO"];
+
+// VARIÁVEL TEMPORÁRIA PARA A MENSALIDADE
+let dadosMensalidadeTemp = {};
+
+/* --- MÓDULO DE LOGIN E NAVEGAÇÃO --- */
 
 function realizarLogin(event) {
   event.preventDefault();
@@ -9,6 +15,7 @@ function realizarLogin(event) {
     document.getElementById('tela-login').style.display = 'none';
     document.getElementById('app-principal').style.display = 'flex';
     
+    // Define o nome de exibição (ex: dandao -> DANDAO)
     const nomeExibicao = usuarioInput.split('@')[0];
     document.getElementById('nome-usuario-header').textContent = nomeExibicao.toUpperCase();
 
@@ -23,12 +30,15 @@ function realizarLogin(event) {
       document.body.classList.remove('is-admin');
     }
 
+    // Inicializa mensalidades e presença
+    inicializarFiltroMeses();
+    carregarMensalidadesAdmin();
+
     const primeiroBotao = document.querySelector('.bottom-nav .nav-item');
     mostrarSecao('escalacao', primeiroBotao);
 
     carregarPresencasPorData();
     atualizarHistoricoPresencas();
-    atualizarStatusMensalidadeJogador();
   }
 }
 
@@ -59,12 +69,161 @@ function mostrarSecao(secaoId, elementoClicado) {
     elementoClicado.classList.add('active');
   }
 
+  // Ações ao trocar de aba
   if (secaoId === 'estatisticas') {
     atualizarHistoricoPresencas();
+  } else if (secaoId === 'mensalidade') {
+    inicializarFiltroMeses();
+    carregarMensalidadesAdmin();
   }
 }
 
-/* --- ABA DE PRESENÇA --- */
+/* --- MÓDULO DE MENSALIDADES --- */
+
+function inicializarFiltroMeses() {
+  const select = document.getElementById('filtro-mes-mensalidade');
+  if (!select || select.children.length > 0) return;
+
+  select.innerHTML = '';
+  const agora = new Date();
+  const anoAtual = agora.getFullYear();
+  const mesAtual = agora.getMonth();
+
+  const nomesMeses = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+  ];
+
+  for (let i = -6; i <= 6; i++) {
+    const d = new Date(anoAtual, mesAtual + i, 1);
+    const ano = d.getFullYear();
+    const mesNum = String(d.getMonth() + 1).padStart(2, '0');
+    const valorChave = `${ano}-${mesNum}`;
+    const textoExibicao = `${nomesMeses[d.getMonth()]} / ${ano}`;
+
+    const option = document.createElement('option');
+    option.value = valorChave;
+    option.textContent = textoExibicao;
+
+    if (i === 0) option.selected = true;
+    select.appendChild(option);
+  }
+}
+
+function carregarMensalidadesAdmin() {
+  const selectMes = document.getElementById('filtro-mes-mensalidade');
+  if (!selectMes) return;
+
+  const mesChave = selectMes.value;
+  const dadosSalvos = localStorage.getItem(`mensalidade_${mesChave}`);
+  
+  dadosMensalidadeTemp = dadosSalvos ? JSON.parse(dadosSalvos) : {};
+  renderizarTabelaMensalidadeAdmin();
+}
+
+function renderizarTabelaMensalidadeAdmin() {
+  const tbody = document.getElementById('lista-mensalidade-admin');
+  if (!tbody) return;
+
+  tbody.innerHTML = '';
+  let qtdPagos = 0;
+  
+  const isAdmin = document.body.classList.contains('is-admin');
+  const usuarioLogado = document.getElementById('nome-usuario-header')?.textContent?.trim() || '';
+
+  ATLETAS_LIGA.forEach(atleta => {
+    const statusAtleta = dadosMensalidadeTemp[atleta] || 'PENDENTE';
+    if (statusAtleta === 'PAGO') qtdPagos++;
+
+    const isPago = statusAtleta === 'PAGO';
+    const isPendente = statusAtleta === 'PENDENTE';
+
+    // Se o usuário atual for um atleta comum (não admin), atualiza o Card do Início
+    if (!isAdmin && atleta.toUpperCase() === usuarioLogado.toUpperCase()) {
+      atualizarCardJogadorLogado(statusAtleta);
+    }
+
+    const tr = document.createElement('tr');
+    
+    const colunaAcaoHTML = isAdmin ? `
+      <td class="text-center admin-only">
+        <button type="button" 
+                class="btn-toggle p-btn ${isPago ? 'active' : ''}" 
+                style="width:auto; padding: 4px 12px; font-size: 0.75rem;"
+                onclick="selecionarStatusMensalidade('${atleta}', 'PAGO')">PAGO</button>
+        <button type="button" 
+                class="btn-toggle f-btn ${isPendente ? 'active' : ''}" 
+                style="width:auto; padding: 4px 12px; font-size: 0.75rem;"
+                onclick="selecionarStatusMensalidade('${atleta}', 'PENDENTE')">PENDENTE</button>
+      </td>
+    ` : '';
+
+    tr.innerHTML = `
+      <td class="nome-atleta">${atleta}</td>
+      <td class="text-center">
+        <span class="badge-status ${isPago ? 'status-p' : 'status-f'}">
+          ${statusAtleta}
+        </span>
+      </td>
+      ${colunaAcaoHTML}
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const contador = document.getElementById('contador-pagos');
+  if (contador) contador.textContent = `${qtdPagos} / ${ATLETAS_LIGA.length} Pagos`;
+
+  // Controla a exibição do Card no topo do Início
+  const cardJogador = document.getElementById('card-status-mensalidade');
+  if (cardJogador) {
+    cardJogador.style.display = isAdmin ? 'none' : 'flex';
+  }
+}
+
+// Atualiza o Card Visual na tela inicial
+function atualizarCardJogadorLogado(status) {
+  const selectMes = document.getElementById('filtro-mes-mensalidade');
+  const mesTexto = selectMes ? selectMes.options[selectMes.selectedIndex]?.text?.toUpperCase() : '';
+
+  const icone = document.getElementById('icon-status-pago');
+  const textoStatus = document.getElementById('usuario-status-texto');
+  const descStatus = document.getElementById('usuario-status-desc');
+  const mesReferente = document.getElementById('usuario-mes-referente');
+  const descMes = document.getElementById('usuario-mes-desc');
+
+  if (mesReferente && mesTexto) {
+    mesReferente.textContent = mesTexto;
+  }
+
+  if (status === 'PAGO') {
+    if (icone) { icone.textContent = '✓'; icone.className = 'icon-status icon-pago'; }
+    if (textoStatus) { textoStatus.textContent = 'PAGO'; textoStatus.className = 'status-valor status-verde'; }
+    if (descStatus) descStatus.textContent = 'Situação em dia';
+    if (descMes) descMes.textContent = 'Mensalidade quitada';
+  } else {
+    if (icone) { icone.textContent = '✕'; icone.className = 'icon-status icon-pendente'; }
+    if (textoStatus) { textoStatus.textContent = 'PENDENTE'; textoStatus.className = 'status-valor status-vermelho'; }
+    if (descStatus) descStatus.textContent = 'Pagamento pendente';
+    if (descMes) descMes.textContent = 'Aguardando pagamento';
+  }
+}
+
+function selecionarStatusMensalidade(atleta, novoStatus) {
+  dadosMensalidadeTemp[atleta] = novoStatus;
+  renderizarTabelaMensalidadeAdmin();
+}
+
+function salvarMensalidadesAdmin() {
+  const selectMes = document.getElementById('filtro-mes-mensalidade');
+  if (!selectMes) return;
+
+  const mesChave = selectMes.value;
+  localStorage.setItem(`mensalidade_${mesChave}`, JSON.stringify(dadosMensalidadeTemp));
+  
+  alert(`Mensalidades salvas com sucesso!`);
+}
+
+/* --- MÓDULO DE PRESENÇA --- */
 
 function marcarPresenca(botao, tipo) {
   const tr = botao.closest('tr');
@@ -149,36 +308,29 @@ function salvarListaPresenca() {
 function carregarPresencasPorData() {
   zerarTabelaPresenca();
 
-  const dataInput = document.getElementById('data-pelada');
-  if (!dataInput) return;
-
-  const dataSelecionada = dataInput.value;
+  const dataSelecionada = document.getElementById('data-pelada').value;
   const dadosSalvos = localStorage.getItem(`presenca_${dataSelecionada}`);
 
   if (dadosSalvos) {
-    try {
-      const presencas = JSON.parse(dadosSalvos);
-      const linhas = document.querySelectorAll('#lista-jogadores-presenca tr');
+    const presencas = JSON.parse(dadosSalvos);
+    const linhas = document.querySelectorAll('#lista-jogadores-presenca tr');
 
-      linhas.forEach(tr => {
-        const nome = tr.getAttribute('data-jogador');
-        const status = presencas[nome];
+    linhas.forEach(tr => {
+      const nome = tr.getAttribute('data-jogador');
+      const status = presencas[nome];
 
-        if (status === 'P') {
-          const btnP = tr.querySelector('.p-btn');
-          if (btnP) marcarPresenca(btnP, 'P');
-        } else if (status === 'F') {
-          const btnF = tr.querySelector('.f-btn');
-          if (btnF) marcarPresenca(btnF, 'F');
-        }
-      });
-    } catch (e) {
-      console.error('Erro ao carregar presença:', e);
-    }
+      if (status === 'P') {
+        const btnP = tr.querySelector('.p-btn');
+        if (btnP) marcarPresenca(btnP, 'P');
+      } else if (status === 'F') {
+        const btnF = tr.querySelector('.f-btn');
+        if (btnF) marcarPresenca(btnF, 'F');
+      }
+    });
   }
 }
 
-/* --- HISTÓRICO ACUMULADO --- */
+/* --- MÓDULO DE HISTÓRICO DE PRESENÇAS --- */
 
 function atualizarHistoricoPresencas() {
   const tbody = document.getElementById('historico-presencas-body');
@@ -192,7 +344,7 @@ function atualizarHistoricoPresencas() {
   const listaJogadores = document.querySelectorAll('#lista-jogadores-presenca tr');
   listaJogadores.forEach(tr => {
     const nome = tr.getAttribute('data-jogador');
-    if (nome) resumo[nome] = { presencas: 0, faltas: 0 };
+    resumo[nome] = { presencas: 0, faltas: 0 };
   });
 
   for (let i = 0; i < localStorage.length; i++) {
@@ -205,16 +357,12 @@ function atualizarHistoricoPresencas() {
         continue;
       }
 
-      try {
-        const dados = JSON.parse(localStorage.getItem(chave));
-        for (const jogador in dados) {
-          if (resumo[jogador]) {
-            if (dados[jogador] === 'P') resumo[jogador].presencas++;
-            if (dados[jogador] === 'F') resumo[jogador].faltas++;
-          }
+      const dados = JSON.parse(localStorage.getItem(chave));
+      for (const jogador in dados) {
+        if (resumo[jogador]) {
+          if (dados[jogador] === 'P') resumo[jogador].presencas++;
+          if (dados[jogador] === 'F') resumo[jogador].faltas++;
         }
-      } catch (e) {
-        console.error('Erro ao ler dados do histórico:', e);
       }
     }
   }
@@ -237,108 +385,7 @@ function atualizarHistoricoPresencas() {
   }
 }
 
-/* --- INICIALIZAÇÃO DE EVENTOS --- */
-
+// Inicializa os filtros ao carregar a página
 document.addEventListener('DOMContentLoaded', () => {
-  const formLogin = document.getElementById('form-login');
-  if (formLogin) {
-    formLogin.addEventListener('submit', realizarLogin);
-  }
-
-  const inputData = document.getElementById('data-pelada');
-  if (inputData) {
-    inputData.addEventListener('change', carregarPresencasPorData);
-  }
+  inicializarFiltroMeses();
 });
-function atualizarStatusMensalidadeJogador() {
-  const usuarioInput = document.getElementById('usuario').value.toLowerCase().trim();
-  const cardMensalidade = document.getElementById('card-mensalidade-jogador');
-
-  // Se for o admin, oculta o card individual
-  if (usuarioInput === 'admin@afc.com') {
-    if (cardMensalidade) cardMensalidade.style.display = 'none';
-    return;
-  }
-
-  // Pega o mês selecionado no filtro ou o padrão
-  const mesSelect = document.getElementById('filtro-mes-mensalidade');
-  const mesAtual = mesSelect ? mesSelect.value : '2026-08';
-  
-  if (mesSelect && mesSelect.selectedIndex !== -1) {
-    const textoMes = mesSelect.options[mesSelect.selectedIndex].text;
-    const elementoTextoMes = document.getElementById('mes-referencia-jogador');
-    if (elementoTextoMes) elementoTextoMes.textContent = textoMes;
-  }
-
-  const nomeJogadorLogado = usuarioInput.split('@')[0].toUpperCase();
-  const dadosSalvos = localStorage.getItem(`mensalidade_${mesAtual}`);
-  const boxPago = document.getElementById('box-status-pago');
-  const boxPendente = document.getElementById('box-status-pendente');
-
-  if (cardMensalidade) cardMensalidade.style.display = 'flex';
-
-  if (dadosSalvos) {
-    const pagamentos = JSON.parse(dadosSalvos);
-    const status = pagamentos[nomeJogadorLogado];
-
-    if (status === 'PAGO') {
-      if (boxPago) boxPago.style.display = 'flex';
-      if (boxPendente) boxPendente.style.display = 'none';
-      if (cardMensalidade) cardMensalidade.style.borderColor = '#10b981';
-    } else {
-      if (boxPago) boxPago.style.display = 'none';
-      if (boxPendente) boxPendente.style.display = 'flex';
-      if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
-    }
-  } else {
-    if (boxPago) boxPago.style.display = 'none';
-    if (boxPendente) boxPendente.style.display = 'flex';
-    if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
-  }
-}
-function atualizarStatusMensalidadeJogador() {
-  const usuarioInput = document.getElementById('usuario').value.toLowerCase().trim();
-  const cardMensalidade = document.getElementById('card-mensalidade-jogador');
-
-  // Se for o admin, oculta o card individual
-  if (usuarioInput === 'admin@afc.com') {
-    if (cardMensalidade) cardMensalidade.style.display = 'none';
-    return;
-  }
-
-  // Pega o mês selecionado no filtro ou o padrão
-  const mesSelect = document.getElementById('filtro-mes-mensalidade');
-  const mesAtual = mesSelect ? mesSelect.value : '2026-08';
-  
-  if (mesSelect && mesSelect.selectedIndex !== -1) {
-    const textoMes = mesSelect.options[mesSelect.selectedIndex].text;
-    const elementoTextoMes = document.getElementById('mes-referencia-jogador');
-    if (elementoTextoMes) elementoTextoMes.textContent = textoMes;
-  }
-
-  const nomeJogadorLogado = usuarioInput.split('@')[0].toUpperCase();
-  const dadosSalvos = localStorage.getItem(`mensalidade_${mesAtual}`);
-  const boxPago = document.getElementById('box-status-pago');
-  const boxPendente = document.getElementById('box-status-pendente');
-
-  if (cardMensalidade) cardMensalidade.style.display = 'flex';
-
-  if (dadosSalvos) {
-    const pagamentos = JSON.parse(dadosSalvos);
-    const status = pagamentos[nomeJogadorLogado];
-
-    if (status === 'PAGO') {
-      if (boxPago) boxPago.style.display = 'flex';
-      if (boxPendente) boxPendente.style.display = 'none';
-      if (cardMensalidade) cardMensalidade.style.borderColor = '#10b981';
-    } else {
-      if (boxPago) boxPago.style.display = 'none';
-      if (boxPendente) boxPendente.style.display = 'flex';
-      if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
-    }
-  } else {
-    if (boxPago) boxPago.style.display = 'none';
-    if (boxPendente) boxPendente.style.display = 'flex';
-    if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
-  }
-}
