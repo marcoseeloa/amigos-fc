@@ -28,6 +28,7 @@ function realizarLogin(event) {
 
     carregarPresencasPorData();
     atualizarHistoricoPresencas();
+    atualizarStatusMensalidadeJogador();
   }
 }
 
@@ -249,3 +250,95 @@ document.addEventListener('DOMContentLoaded', () => {
     inputData.addEventListener('change', carregarPresencasPorData);
   }
 });
+function atualizarStatusMensalidadeJogador() {
+  const usuarioInput = document.getElementById('usuario').value.toLowerCase().trim();
+  const cardMensalidade = document.getElementById('card-mensalidade-jogador');
+
+  // Se for o admin, oculta o card individual
+  if (usuarioInput === 'admin@afc.com') {
+    if (cardMensalidade) cardMensalidade.style.display = 'none';
+    return;
+  }
+
+  // Pega o mês selecionado no filtro ou o padrão
+  const mesSelect = document.getElementById('filtro-mes-mensalidade');
+  const mesAtual = mesSelect ? mesSelect.value : '2026-08';
+  
+  if (mesSelect && mesSelect.selectedIndex !== -1) {
+    const textoMes = mesSelect.options[mesSelect.selectedIndex].text;
+    const elementoTextoMes = document.getElementById('mes-referencia-jogador');
+    if (elementoTextoMes) elementoTextoMes.textContent = textoMes;
+  }
+
+  const nomeJogadorLogado = usuarioInput.split('@')[0].toUpperCase();
+  const dadosSalvos = localStorage.getItem(`mensalidade_${mesAtual}`);
+  const boxPago = document.getElementById('box-status-pago');
+  const boxPendente = document.getElementById('box-status-pendente');
+
+  if (cardMensalidade) cardMensalidade.style.display = 'flex';
+
+  if (dadosSalvos) {
+    const pagamentos = JSON.parse(dadosSalvos);
+    const status = pagamentos[nomeJogadorLogado];
+
+    if (status === 'PAGO') {
+      if (boxPago) boxPago.style.display = 'flex';
+      if (boxPendente) boxPendente.style.display = 'none';
+      if (cardMensalidade) cardMensalidade.style.borderColor = '#10b981';
+    } else {
+      if (boxPago) boxPago.style.display = 'none';
+      if (boxPendente) boxPendente.style.display = 'flex';
+      if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
+    }
+  } else {
+    if (boxPago) boxPago.style.display = 'none';
+    if (boxPendente) boxPendente.style.display = 'flex';
+    if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
+  }
+}
+function atualizarStatusMensalidadeJogador() {
+  const usuarioInput = document.getElementById('usuario').value.toLowerCase().trim();
+  const cardMensalidade = document.getElementById('card-mensalidade-jogador');
+
+  // Se for o admin, oculta o card individual
+  if (usuarioInput === 'admin@afc.com') {
+    if (cardMensalidade) cardMensalidade.style.display = 'none';
+    return;
+  }
+
+  // Pega o mês selecionado no filtro ou o padrão
+  const mesSelect = document.getElementById('filtro-mes-mensalidade');
+  const mesAtual = mesSelect ? mesSelect.value : '2026-08';
+  
+  if (mesSelect && mesSelect.selectedIndex !== -1) {
+    const textoMes = mesSelect.options[mesSelect.selectedIndex].text;
+    const elementoTextoMes = document.getElementById('mes-referencia-jogador');
+    if (elementoTextoMes) elementoTextoMes.textContent = textoMes;
+  }
+
+  const nomeJogadorLogado = usuarioInput.split('@')[0].toUpperCase();
+  const dadosSalvos = localStorage.getItem(`mensalidade_${mesAtual}`);
+  const boxPago = document.getElementById('box-status-pago');
+  const boxPendente = document.getElementById('box-status-pendente');
+
+  if (cardMensalidade) cardMensalidade.style.display = 'flex';
+
+  if (dadosSalvos) {
+    const pagamentos = JSON.parse(dadosSalvos);
+    const status = pagamentos[nomeJogadorLogado];
+
+    if (status === 'PAGO') {
+      if (boxPago) boxPago.style.display = 'flex';
+      if (boxPendente) boxPendente.style.display = 'none';
+      if (cardMensalidade) cardMensalidade.style.borderColor = '#10b981';
+    } else {
+      if (boxPago) boxPago.style.display = 'none';
+      if (boxPendente) boxPendente.style.display = 'flex';
+      if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
+    }
+  } else {
+    if (boxPago) boxPago.style.display = 'none';
+    if (boxPendente) boxPendente.style.display = 'flex';
+    if (cardMensalidade) cardMensalidade.style.borderColor = '#ef4444';
+  }
+}
