@@ -1,3 +1,5 @@
+/* --- AUTENTICAÇÃO E NAVEGAÇÃO --- */
+
 function realizarLogin(event) {
   event.preventDefault();
   
@@ -235,7 +237,13 @@ function atualizarHistoricoPresencas() {
 }
 
 /* --- INICIALIZAÇÃO DE EVENTOS --- */
+
 document.addEventListener('DOMContentLoaded', () => {
+  const formLogin = document.getElementById('form-login');
+  if (formLogin) {
+    formLogin.addEventListener('submit', realizarLogin);
+  }
+
   const inputData = document.getElementById('data-pelada');
   if (inputData) {
     inputData.addEventListener('change', carregarPresencasPorData);
