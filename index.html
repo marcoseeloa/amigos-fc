@@ -40,22 +40,20 @@
   <!-- APLICATIVO PRINCIPAL -->
   <div id="app-principal" class="app-container" style="display: none;">
     
-    <!-- TOPO INTERNO COM BOTÃO SAIR NO CANTO DIREITO SUPERIOR -->
+    <!-- TOPO INTERNO -->
     <div class="user-header">
-      <div class="user-header-center">
-        <div class="avatar-container">
-          <img src="escudo.jpg" alt="Escudo Amigos F.C." class="user-avatar">
-        </div>
-        <div class="welcome-text">
-          <span class="greeting-subtitle">BEM-VINDO,</span>
-          <h2 id="nome-usuario-header">ADMIN</h2>
-        </div>
+      <div class="avatar-container">
+        <img src="escudo.jpg" alt="Escudo Amigos F.C." class="user-avatar">
+      </div>
+      <div class="welcome-text">
+        <span class="greeting-subtitle">BEM-VINDO,</span>
+        <h2 id="nome-usuario-header">MARCOS</h2>
       </div>
 
-      <!-- BOTÃO SAIR NO CANTO DIREITO SUPERIOR -->
-      <button class="btn-logout-pill" onclick="fazerLogout()">
-        <span class="icon-logout">🚪</span>
-        <span>SAIR</span>
+      <!-- BOTÃO DE SAIR NO CANTO SUPERIOR DIREITO -->
+      <button class="btn-logout-top" onclick="fazerLogout()" title="Sair do Aplicativo">
+        <span class="icon">🚪</span>
+        <span class="label">SAIR</span>
       </button>
     </div>
 
@@ -250,6 +248,11 @@
 
       <!-- SEÇÃO: HISTÓRICO -->
       <section id="estatisticas" class="secao-conteudo" style="display: none;">
+        <div class="card">
+          <h3>📋 Histórico do Grupo</h3>
+          <p>Acompanhe o registro geral do grupo.</p>
+        </div>
+
         <div class="card card-tabela-presenca">
           <div class="header-tabela-presenca">
             <h3>📋 Histórico de Faltas e Presenças</h3>
@@ -287,24 +290,43 @@
                 </tr>
               </thead>
               <tbody id="historico-presencas-body">
-                <!-- Preenchido via JavaScript -->
+                <!-- Preenchido dinamicamente via JS -->
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- SEÇÃO: ESTATÍSTICA -->
-      <section id="estatisticas-detalhas" class="secao-conteudo" style="display: none;">
+      <!-- NOVA SEÇÃO: ESTATÍSTICA -->
+      <section id="desempenho" class="secao-conteudo" style="display: none;">
         <div class="card">
-          <h3>📈 Estatísticas Avançadas</h3>
-          <p>Métricas de desempenho do grupo e dos jogadores.</p>
+          <h3>📊 Estatísticas Avançadas</h3>
+          <p>Métricas de desempenho e resumo técnico do grupo.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-number">24</span>
+            <span class="stat-label">JOGOS REALIZADOS</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-number">142</span>
+            <span class="stat-label">GOLS MARCADOS</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-number">5.9</span>
+            <span class="stat-label">MÉDIA GOLS/JOGO</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-number">18</span>
+            <span class="stat-label">ATLETAS ATIVOS</span>
+          </div>
         </div>
       </section>
 
     </main>
 
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA (SEM O BOTÃO SAIR) -->
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA (6 ITENS) -->
     <nav class="bottom-nav">
       <button class="nav-item active" onclick="mostrarSecao('escalacao', this)">
         <span class="icon">🏠</span>
@@ -323,17 +345,17 @@
         <span class="label">TIMES</span>
       </button>
       <button class="nav-item" onclick="mostrarSecao('estatisticas', this)">
-        <span class="icon">📊</span>
+        <span class="icon">📋</span>
         <span class="label">HISTÓRICO</span>
       </button>
-      <button class="nav-item" onclick="mostrarSecao('estatisticas-detalhas', this)">
-        <span class="icon">📈</span>
+      <button class="nav-item" onclick="mostrarSecao('desempenho', this)">
+        <span class="icon">📊</span>
         <span class="label">ESTATÍSTICA</span>
       </button>
     </nav>
 
   </div>
 
-  <script src="script.js?v=6.0"></script>
+  <script src="script.js"></script>
 </body>
 </html>

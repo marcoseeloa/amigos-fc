@@ -1,5 +1,3 @@
-/* --- AUTENTICAÇÃO E NAVEGAÇÃO --- */
-
 function realizarLogin(event) {
   event.preventDefault();
   
@@ -63,7 +61,7 @@ function mostrarSecao(secaoId, elementoClicado) {
   }
 }
 
-/* --- LÓGICA DE PRESENÇA (COM LIMPEZA E CARREGAMENTO POR DATA) --- */
+/* --- ABA DE PRESENÇA --- */
 
 function marcarPresenca(botao, tipo) {
   const tr = botao.closest('tr');
@@ -78,14 +76,14 @@ function marcarPresenca(botao, tipo) {
     if (tipo === 'P') {
       btnP.classList.add('active');
       btnF.classList.remove('active');
-      statusP.textContent = 'P';
+      statusP.textContent = '✓';
       statusP.classList.remove('off');
       statusF.textContent = '-';
       statusF.classList.add('off');
     } else if (tipo === 'F') {
       btnF.classList.add('active');
       btnP.classList.remove('active');
-      statusF.textContent = 'F';
+      statusF.textContent = '✗';
       statusF.classList.remove('off');
       statusP.textContent = '-';
       statusP.classList.add('off');
@@ -114,26 +112,25 @@ function zerarTabelaPresenca() {
 }
 
 function atualizarContadorPresenca() {
-  const confirmados = document.querySelectorAll('#lista-jogadores-presenca .status-p:not(.off)').length;
+  const confirmados = document.querySelectorAll('.tabela-presenca .p-btn.active').length;
   const contador = document.getElementById('total-confirmados');
   if (contador) contador.textContent = confirmados;
 }
 
 function salvarListaPresenca() {
-  const inputData = document.getElementById('data-pelada');
-  if (!inputData || !inputData.value) {
+  const dataSelecionada = document.getElementById('data-pelada').value;
+  if (!dataSelecionada) {
     alert('Selecione uma data válida.');
     return;
   }
 
-  const dataSelecionada = inputData.value;
   const linhas = document.querySelectorAll('#lista-jogadores-presenca tr');
   const dadosPresenca = {};
 
   linhas.forEach(tr => {
     const nome = tr.getAttribute('data-jogador');
-    const isP = !tr.querySelector('.status-p').classList.contains('off');
-    const isF = !tr.querySelector('.status-f').classList.contains('off');
+    const isP = tr.querySelector('.p-btn').classList.contains('active');
+    const isF = tr.querySelector('.f-btn').classList.contains('active');
 
     if (isP) dadosPresenca[nome] = 'P';
     else if (isF) dadosPresenca[nome] = 'F';
@@ -141,7 +138,7 @@ function salvarListaPresenca() {
   });
 
   localStorage.setItem(`presenca_${dataSelecionada}`, JSON.stringify(dadosPresenca));
-  alert(`Lista de presença salva para a data ${dataSelecionada.split('-').reverse().join('/')}!`);
+  alert(`Lista salva com sucesso para a data ${dataSelecionada}!`);
   
   atualizarHistoricoPresencas();
 }
@@ -149,32 +146,36 @@ function salvarListaPresenca() {
 function carregarPresencasPorData() {
   zerarTabelaPresenca();
 
-  const inputData = document.getElementById('data-pelada');
-  if (!inputData) return;
+  const dataInput = document.getElementById('data-pelada');
+  if (!dataInput) return;
 
-  const dataSelecionada = inputData.value;
+  const dataSelecionada = dataInput.value;
   const dadosSalvos = localStorage.getItem(`presenca_${dataSelecionada}`);
 
   if (dadosSalvos) {
-    const presencas = JSON.parse(dadosSalvos);
-    const linhas = document.querySelectorAll('#lista-jogadores-presenca tr');
+    try {
+      const presencas = JSON.parse(dadosSalvos);
+      const linhas = document.querySelectorAll('#lista-jogadores-presenca tr');
 
-    linhas.forEach(tr => {
-      const nome = tr.getAttribute('data-jogador');
-      const status = presencas[nome];
+      linhas.forEach(tr => {
+        const nome = tr.getAttribute('data-jogador');
+        const status = presencas[nome];
 
-      if (status === 'P') {
-        const btnP = tr.querySelector('.p-btn');
-        if (btnP) marcarPresenca(btnP, 'P');
-      } else if (status === 'F') {
-        const btnF = tr.querySelector('.f-btn');
-        if (btnF) marcarPresenca(btnF, 'F');
-      }
-    });
+        if (status === 'P') {
+          const btnP = tr.querySelector('.p-btn');
+          if (btnP) marcarPresenca(btnP, 'P');
+        } else if (status === 'F') {
+          const btnF = tr.querySelector('.f-btn');
+          if (btnF) marcarPresenca(btnF, 'F');
+        }
+      });
+    } catch (e) {
+      console.error('Erro ao carregar presença:', e);
+    }
   }
 }
 
-/* --- HISTÓRICO ACUMULADO COM FILTRO DE MÊS --- */
+/* --- HISTÓRICO ACUMULADO --- */
 
 function atualizarHistoricoPresencas() {
   const tbody = document.getElementById('historico-presencas-body');
@@ -188,7 +189,7 @@ function atualizarHistoricoPresencas() {
   const listaJogadores = document.querySelectorAll('#lista-jogadores-presenca tr');
   listaJogadores.forEach(tr => {
     const nome = tr.getAttribute('data-jogador');
-    resumo[nome] = { presencas: 0, faltas: 0 };
+    if (nome) resumo[nome] = { presencas: 0, faltas: 0 };
   });
 
   for (let i = 0; i < localStorage.length; i++) {
@@ -201,12 +202,16 @@ function atualizarHistoricoPresencas() {
         continue;
       }
 
-      const dados = JSON.parse(localStorage.getItem(chave));
-      for (const jogador in dados) {
-        if (resumo[jogador]) {
-          if (dados[jogador] === 'P') resumo[jogador].presencas++;
-          if (dados[jogador] === 'F') resumo[jogador].faltas++;
+      try {
+        const dados = JSON.parse(localStorage.getItem(chave));
+        for (const jogador in dados) {
+          if (resumo[jogador]) {
+            if (dados[jogador] === 'P') resumo[jogador].presencas++;
+            if (dados[jogador] === 'F') resumo[jogador].faltas++;
+          }
         }
+      } catch (e) {
+        console.error('Erro ao ler dados do histórico:', e);
       }
     }
   }
@@ -229,11 +234,8 @@ function atualizarHistoricoPresencas() {
   }
 }
 
-/* --- INICIALIZAÇÃO --- */
-
+/* --- INICIALIZAÇÃO DE EVENTOS --- */
 document.addEventListener('DOMContentLoaded', () => {
-  atualizarContadorPresenca();
-
   const inputData = document.getElementById('data-pelada');
   if (inputData) {
     inputData.addEventListener('change', carregarPresencasPorData);
